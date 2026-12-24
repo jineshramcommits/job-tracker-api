@@ -10,6 +10,7 @@ A REST API for tracking job applications, built with **FastAPI**, **SQLAlchemy**
 - Filter by status, search by company or role, pagination
 - Stats endpoint: totals by status, response rate, interviews, offers
 - Per-user data isolation — users can only access their own applications
+- Simple frontend at `/app` (single-page vanilla JS, served by FastAPI)
 - Interactive Swagger docs at `/docs`
 - Test suite with pytest (auth, CRUD, isolation, stats)
 
@@ -33,7 +34,7 @@ pip install -r requirements.txt
 uvicorn app.main:app --reload
 ```
 
-Open http://127.0.0.1:8000/docs and try it out: register, log in via the **Authorize** button, then create applications.
+Open http://127.0.0.1:8000/app for the simple frontend (register / log in, add applications, update status, see stats), or http://127.0.0.1:8000/docs for the interactive Swagger API docs.
 
 ## Run with Docker
 
@@ -75,6 +76,8 @@ app/
   routers/
     auth.py          # register / login / me
     applications.py  # CRUD, filtering, search, stats
+frontend/
+  index.html         # single-page UI (vanilla JS)
 tests/
   test_api.py
 ```
@@ -88,4 +91,3 @@ See `.env.example`. Set a strong `SECRET_KEY` outside local development, and poi
 - [ ] Alembic migrations
 - [ ] Follow-up reminders for stale applications
 - [ ] CSV export
-- [ ] Simple frontend dashboard
